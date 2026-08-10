@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>제주도 1박 2일</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#12313F;
+    --navy-deep:#0B222D;
+    --sand:#FBF6EC;
+    --sand-dim:#F1E9D8;
+    --teal:#2C7A7B;
+    --teal-dark:#1E5C5D;
+    --tangerine:#E8792A;
+    --tangerine-dark:#B85A16;
+    --ink:#1F2A2E;
+    --muted:#6B6153;
+    --line:#E3D9C4;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:'Noto Sans KR', sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+  }
+  h1,h2,h3,.serif{font-family:'Noto Serif KR', serif;}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:var(--sand);
+    padding:44px 24px 36px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute; right:-40px; bottom:-60px;
+    width:220px; height:220px;
+    border:1px solid rgba(251,246,236,0.15);
+    border-radius:50%;
+  }
+  .eyebrow{
+    font-size:13px; letter-spacing:0.14em; color:var(--tangerine);
+    font-weight:700; text-transform:uppercase; margin-bottom:10px;
+  }
+  .hero h1{ font-size:30px; margin:0 0 6px; line-height:1.3; }
+  .hero p.sub{ margin:0; color:#C7D3D6; font-size:14px; }
+  .flight-banner{
+    margin-top:20px;
+    background:rgba(251,246,236,0.08);
+    border:1px solid rgba(251,246,236,0.18);
+    border-radius:10px;
+    padding:12px 16px;
+    font-size:13px;
+    display:flex; gap:10px; flex-wrap:wrap;
+    color:#DCE6E8;
+  }
+  .flight-banner b{ color:var(--sand); }
+
+  /* Day tabs */
+  .daytabs{
+    display:flex; gap:8px; padding:18px 20px 0; max-width:640px; margin:0 auto;
+  }
+  .daytab{
+    flex:1; text-align:center; padding:12px 8px; border-radius:12px;
+    background:var(--sand-dim); border:1px solid var(--line);
+    font-weight:700; font-size:15px; color:var(--muted); cursor:pointer;
+  }
+  .daytab.active{ background:var(--navy); color:var(--sand); border-color:var(--navy); }
+
+  .wrap{ max-width:640px; margin:0 auto; padding:18px 20px 60px; }
+
+  /* Branch selector */
+  .branch-group{ margin-bottom:18px; }
+  .branch-label{ font-size:12px; color:var(--muted); margin-bottom:8px; font-weight:700; letter-spacing:0.02em; }
+  .branch-options{ display:flex; gap:8px; flex-wrap:wrap; }
+  .branch-btn{
+    padding:9px 14px; border-radius:999px; border:1px solid var(--line);
+    background:#fff; font-size:13px; font-weight:700; color:var(--ink); cursor:pointer;
+  }
+  .branch-btn.active{ color:#fff; border-color:transparent; }
+
+  /* Map */
+  .map-card{
+    background:var(--teal); border-radius:16px; padding:14px; margin:16px 0 22px;
+  }
+  .map-card svg{ width:100%; height:auto; display:block; }
+
+  /* Timeline */
+  .timeline{ position:relative; padding-left:22px; }
+  .timeline::before{
+    content:""; position:absolute; left:6px; top:6px; bottom:6px; width:2px;
+    background:var(--line);
+  }
+  .stop{ position:relative; padding-bottom:20px; }
+  .stop:last-child{ padding-bottom:0; }
+  .stop::before{
+    content:""; position:absolute; left:-22px; top:4px; width:12px; height:12px;
+    border-radius:50%; background:var(--navy); border:2px solid var(--sand);
+  }
+  .stop.flex::before{ background:var(--tangerine); }
+  .stop.optional::before{ background:#fff; border-color:var(--muted); }
+  .stop-time{ font-size:12px; color:var(--muted); font-weight:700; margin-bottom:2px; }
+  .stop-name{ font-size:16px; font-weight:700; margin:0 0 2px; }
+  .stop-note{ font-size:13px; color:var(--muted); line-height:1.5; }
+  .tag{
+    display:inline-block; font-size:11px; font-weight:700; padding:2px 8px;
+    border-radius:6px; margin-left:6px; vertical-align:middle;
+  }
+  .tag.choice{ background:#FBEAF0; color:#993556; }
+  .tag.flex{ background:#FAEEDA; color:#854F0B; }
+  .tag.optional{ background:#EEEDFE; color:#3C3489; }
+
+  .candidates{
+    margin-top:8px; padding:10px 12px; background:var(--sand-dim);
+    border:1px dashed var(--line); border-radius:10px; font-size:12.5px; color:var(--muted);
+  }
+  .candidates b{ color:var(--ink); }
+
+  footer{ text-align:center; padding:24px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="eyebrow">Jeju Trip</div>
+  <h1 class="serif">제주도 1박 2일</h1>
+  <p class="sub">17일 오전 8시 도착 → 18일 오후 10시 출발</p>
+  <div class="flight-banner">
+    <span>✈️ <b>17일 08:00</b> 제주공항 도착, 공항 근처에서 렌트</span>
+    <span>🚗 <b>18일 21:00까지</b> 렌트카 반납 필수 (22:00 비행기)</span>
+  </div>
+</div>
+
+<div class="daytabs">
+  <div class="daytab active" data-day="1">Day 1 · 17일</div>
+  <div class="daytab" data-day="2">Day 2 · 18일</div>
+</div>
+
+<div class="wrap">
+
+  <div id="day1" class="day-panel">
+    <div class="branch-group">
+      <div class="branch-label">코스 선택</div>
+      <div class="branch-options" id="day1-branches"></div>
+    </div>
+    <div class="map-card"><svg id="map1" viewBox="0 0 400 200"></svg></div>
+    <div class="timeline" id="day1-timeline"></div>
+  </div>
+
+  <div id="day2" class="day-panel" style="display:none;">
+    <div class="branch-group">
+      <div class="branch-label">Day1 선택에 따라 이어지는 코스</div>
+      <div class="branch-options" id="day2-branches"></div>
+    </div>
+    <div class="map-card"><svg id="map2" viewBox="0 0 400 200"></svg></div>
+    <div class="timeline" id="day2-timeline"></div>
+  </div>
+
+</div>
+
+<footer>제주 1박 2일 여행 계획 · 지도는 실제 좌표가 아닌 개략적인 위치입니다</footer>
+
+<script>
+/* ---------- 데이터 ---------- */
+const commonDay1 = [
+  { time:'08:00', name:'제주공항 도착 · 렌트카 픽업', x:112, y:58 },
+  { time:'09:00', name:'제주시새우리', note:'한라봉 에이드와 김밥으로 간단히', x:118, y:64 },
+  { time:'~11:30', name:'함덕해장국', note:'첫 끼 (이동 35분 예상)', x:172, y:44 },
+];
+
+const day1Branches = {
+  '1안': {
+    label:'1안 · 해수욕장 + 하도',
+    color:'#D4537E',
+    candidates:'평대바다 해수욕장 or 하도해수욕장 중 택1 · 저녁은 하도핑크(~17시 마감 주의) · 야식은 문어떡볶이 고민 중(포장 어려움)',
+    stops:[
+      { time:'낮', name:'스벅 테이크아웃', tag:'flex', note:'☕ 카페, 이동하며', x:120,y:64 },
+      { time:'오후', name:'평대바다 해수욕장 or 하도해수욕장', tag:'choice', note:'둘 중 택1', x:262,y:56 },
+      { time:'', name:'별똥별 채집소 체크인', note:'숙소, 샤워', x:278,y:64 },
+      { time:'~17:00', name:'하도핑크', note:'저녁 겸, 일찍 문 닫음 주의', x:274,y:62 },
+      { time:'시간되면', name:'성산일출봉', tag:'optional', x:322,y:76 },
+      { time:'야식', name:'야식 (문어떡볶이 고민중)', tag:'flex', x:278,y:64 },
+    ]
+  },
+  '2안': {
+    label:'2안 · 카페 + 함덕',
+    color:'#378ADD',
+    stops:[
+      { time:'낮', name:'카페세바 or 카페모알보알', tag:'choice', note:'☕ 분위기 따라 결정', x:168,y:42 },
+      { time:'오후', name:'함덕해수욕장', x:172,y:44 },
+      { time:'저녁', name:'백마가든', x:150,y:55 },
+      { time:'밤', name:'숙소', x:150,y:60 },
+    ]
+  }
+};
+
+const day2Branches = {
+  '1안': {
+    parent:'1안',
+    label:'1안 Day2',
+    color:'#D4537E',
+    stops:[
+      { time:'아침', name:'아침식사 (돌문어)', x:278,y:64 },
+      { time:'오전', name:'비자림', x:232,y:60 },
+      { time:'점심', name:'백마가든', x:150,y:55 },
+      { time:'오후', name:'동문시장 투어 + 카페', tag:'flex', x:116,y:68 },
+      { time:'저녁', name:'광명시장 or 우진해장국', tag:'choice', x:116,y:68 },
+      { time:'해질녘', name:'용두암', note:'해 질 때 예쁨', x:86,y:55 },
+    ]
+  },
+  '2-1': {
+    parent:'2안',
+    label:'2-1 · 애월 코스',
+    color:'#1D9E75',
+    candidates:'점심 후보: 크라운돼지 제주점 · 스시애월 · 뽈살집(멂) · 이끼숲소길(카페)',
+    stops:[
+      { time:'아침', name:'아침식사', x:150,y:60 },
+      { time:'', name:'스벅', tag:'flex', note:'☕ 아무곳', x:150,y:60 },
+      { time:'점심', name:'아르떼 더애월 본점', x:60,y:70 },
+      { time:'오후', name:'동문시장 or 카페', tag:'choice', x:116,y:68 },
+      { time:'저녁', name:'식당 (미정)', tag:'flex', x:116,y:68 },
+      { time:'해질녘', name:'용두암', x:86,y:55 },
+    ]
+  },
+  '2-2': {
+    parent:'2안',
+    label:'2-2 · 평대바당국수 코스',
+    color:'#EF9F27',
+    stops:[
+      { time:'아침', name:'아침식사', x:150,y:60 },
+      { time:'', name:'스벅', tag:'flex', note:'☕ 아무곳', x:150,y:60 },
+      { time:'점심', name:'평대바당국수', x:258,y:58 },
+      { time:'오후', name:'동문시장 + 카페', x:116,y:68 },
+      { time:'저녁', name:'순창갈비 or 우진해장국', tag:'choice', x:116,y:68 },
+      { time:'해질녘', name:'용두암', x:86,y:55 },
+    ]
+  }
+};
+
+/* ---------- 렌더링 ---------- */
+let currentDay1 = '1안';
+let currentDay2 = '1안';
+
+function islandSVG(){
+  return '<ellipse cx="200" cy="100" rx="190" ry="72" fill="#FBF6EC" fill-opacity="0.12" stroke="#FBF6EC" stroke-opacity="0.35" stroke-width="1.2"/>' +
+         '<circle cx="200" cy="78" r="4" fill="#FBF6EC" fill-opacity="0.5"/>' +
+         '<text x="200" y="66" text-anchor="middle" font-size="10" fill="#FBF6EC" fill-opacity="0.65">한라산</text>';
+}
+
+function renderMap(svgEl, stops, color){
+  let html = islandSVG();
+  const pts = stops.map(s=>s.x+','+s.y).join(' ');
+  html += '<polyline points="'+pts+'" fill="none" stroke="'+color+'" stroke-width="2" stroke-dasharray="4 3" opacity="0.9"/>';
+  stops.forEach((s,i)=>{
+    html += '<circle cx="'+s.x+'" cy="'+s.y+'" r="6" fill="'+color+'" stroke="#FBF6EC" stroke-width="1.5"/>';
+    html += '<text x="'+s.x+'" y="'+(s.y-10)+'" text-anchor="middle" font-size="9" fill="#FBF6EC">'+(i+1)+'</text>';
+  });
+  svgEl.innerHTML = html;
+}
+
+function tagLabel(tag){
+  if(tag==='choice') return '<span class="tag choice">택1</span>';
+  if(tag==='flex') return '<span class="tag flex">당일 결정</span>';
+  if(tag==='optional') return '<span class="tag optional">시간되면</span>';
+  return '';
+}
+
+function renderTimeline(el, stops){
+  el.innerHTML = stops.map(s=>
+    '<div class="stop '+(s.tag||'')+'">' +
+      '<div class="stop-time">'+(s.time||'')+'</div>' +
+      '<div class="stop-name">'+s.name+tagLabel(s.tag)+'</div>' +
+      (s.note? '<div class="stop-note">'+s.note+'</div>' : '') +
+    '</div>'
+  ).join('');
+}
+
+function renderDay1(){
+  const branchWrap = document.getElementById('day1-branches');
+  branchWrap.innerHTML = Object.keys(day1Branches).map(key=>{
+    const b = day1Branches[key];
+    const active = key===currentDay1;
+    return '<button class="branch-btn" data-key="'+key+'" style="'+
+      (active? 'background:'+b.color+';border-color:'+b.color : '')+'">'+b.label+'</button>';
+  }).join('');
+  branchWrap.querySelectorAll('.branch-btn').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.key===currentDay1);
+    btn.addEventListener('click', ()=>{ currentDay1 = btn.dataset.key; currentDay2 = Object.keys(day2Branches).find(k=>day2Branches[k].parent===currentDay1); renderDay1(); renderDay2(); });
+  });
+
+  const b = day1Branches[currentDay1];
+  const allStops = commonDay1.concat(b.stops);
+  renderMap(document.getElementById('map1'), allStops, b.color);
+  renderTimeline(document.getElementById('day1-timeline'), commonDay1.concat(b.stops));
+
+  const tl = document.getElementById('day1-timeline');
+  if(b.candidates){
+    tl.innerHTML += '<div class="candidates"><b>참고 후보 ·</b> '+b.candidates+'</div>';
+  }
+}
+
+function renderDay2(){
+  const keys = Object.keys(day2Branches).filter(k=>day2Branches[k].parent===currentDay1);
+  if(!keys.includes(currentDay2)) currentDay2 = keys[0];
+
+  const branchWrap = document.getElementById('day2-branches');
+  branchWrap.innerHTML = keys.map(key=>{
+    const b = day2Branches[key];
+    return '<button class="branch-btn" data-key="'+key+'" style="'+
+      (key===currentDay2? 'background:'+b.color+';border-color:'+b.color : '')+'">'+b.label+'</button>';
+  }).join('');
+  branchWrap.querySelectorAll('.branch-btn').forEach(btn=>{
+    btn.classList.toggle('active', btn.dataset.key===currentDay2);
+    btn.addEventListener('click', ()=>{ currentDay2 = btn.dataset.key; renderDay2(); });
+  });
+
+  const b = day2Branches[currentDay2];
+  renderMap(document.getElementById('map2'), b.stops, b.color);
+  renderTimeline(document.getElementById('day2-timeline'), b.stops);
+  const tl = document.getElementById('day2-timeline');
+  if(b.candidates){
+    tl.innerHTML += '<div class="candidates"><b>참고 후보 ·</b> '+b.candidates+'</div>';
+  }
+}
+
+/* Day tabs */
+document.querySelectorAll('.daytab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.daytab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    const day = tab.dataset.day;
+    document.getElementById('day1').style.display = day==='1' ? 'block':'none';
+    document.getElementById('day2').style.display = day==='2' ? 'block':'none';
+  });
+});
+
+renderDay1();
+renderDay2();
+</script>
+</body>
+</html>
